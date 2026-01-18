@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Portfolio</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ================= VARIABLES ================= */
+:root {
+    --bg: #0a0a0a;
+    --text: #e0e0e0;
+    --primary: #8a2be2;
+    --secondary: #00d2ff;
+    --glass: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.12);
+    --font: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* ================= BACKGROUND GRADIENT ================= */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(138,43,226,0.15), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(0,210,255,0.15), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(138,43,226,0.1), transparent 45%);
+    z-index: -2;
+}
+
+/* ================= CANVAS ================= */
+#canvas-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+/* ================= NAV ================= */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.7);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.nav-links a::after {
+    content:'';
+    position:absolute;
+    bottom:-6px;
+    left:0;
+    width:0;
+    height:2px;
+    background: var(--secondary);
+    transition: .3s;
+}
+
+.nav-links a:hover::after { width:100%; }
+
+/* ================= SECTIONS ================= */
+section {
+    min-height: 100vh;
+    padding: 120px 10%;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h1 { font-size: 4rem; }
+h2 { font-size: 2.6rem; margin-bottom: 40px; }
+
+.highlight { color: var(--primary); }
+.highlight-sec { color: var(--secondary); }
+
+/* ================= HERO ================= */
+#home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.typewriter {
+    font-family: monospace;
+    font-size: 2rem;
+    color: var(--secondary);
+    margin-top: 20px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 35px;
+    border: 2px solid var(--primary);
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+    letter-spacing: 2px;
+}
+
+.btn:hover {
+    background: var(--primary);
+    box-shadow: 0 0 25px var(--primary);
+}
+
+/* ================= GLASS ================= */
+.glass {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 30px;
+    transition: .4s;
+}
+
+.glass:hover {
+    transform: translateY(-8px);
+    border-color: var(--secondary);
+}
+
+/* ================= GRID ================= */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 35px;
+}
+
+/* ================= SKILLS ================= */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.skill i {
+    font-size: 3rem;
+    color: var(--secondary);
+}
+
+.bar {
+    height: 8px;
+    background: #333;
+    border-radius: 4px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,var(--secondary),var(--primary));
+    transition: 1.5s;
+}
+
+/* ================= PROJECTS ================= */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 30px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 50px;
+    border-top: 1px solid var(--border);
+    background: #000;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    h1 { font-size: 2.6rem; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<nav>
+    <div class="logo">DEV.PORTFOLIO</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">Profile</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section id="home">
+    <div>
+        <h1>Autodidact <span class="highlight">Developer</span></h1>
+        <div class="typewriter" id="typewriter"></div>
+        <a href="#projects" class="btn">View Projects</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2>Technical <span class="highlight-sec">Profile</span></h2>
+    <div class="grid-2">
+        <div class="glass">
+            <p>
+                Self-taught developer focused on real-world projects:
+                scripting, automation, web development, Linux systems
+                and self-hosted services.
+            </p>
+        </div>
+        <div class="glass">
+            <p>
+                Strong interest in system logic, networking fundamentals,
+                performance optimization and continuous learning.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills">
+        <div class="glass skill">
+            <i class="fab fa-python"></i>
+            <h4>Python</h4>
+            <p>Automation, bots, backend logic, macro</p>
+            <div class="bar"><div class="fill" data="90%"></div></div>
+        </div>
+        <div class="glass skill">
+            <i class="fab fa-html5"></i>
+            <h4>Web Development</h4>
+            <p>HTML, CSS, JavaScript</p>
+            <div class="bar"><div class="fill" data="80%"></div></div>
+        </div>
+        <div class="glass skill">
+            <i class="fab fa-linux"></i>
+            <h4>Linux</h4>
+            <p>Servers, SSH, Raspberry Pi</p>
+            <div class="bar"><div class="fill" data="75%"></div></div>
+        </div>
+        <div class="glass skill">
+            <i class="fab fa-docker"></i>
+            <h4>Docker</h4>
+            <p>Containers & deployment</p>
+            <div class="bar"><div class="fill" data="65%"></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="glass">
+            <h3>Self-hosted Server</h3>
+            <p>Dockerized services on Raspberry Pi with network configuration.</p>
+        </div>
+        <div class="glass">
+            <h3>Automation & Bots</h3>
+            <p>Python-based automation scripts and Discord bots.</p>
+        </div>
+        <div class="glass">
+            <h3>Web Platforms</h3>
+            <p>Static websites and interactive front-end projects.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="glass" style="text-align:center;">
+        <p>Open to internships, collaborations and technical discussions.</p>
+        <div style="font-size:1.8rem;margin-top:20px;">
+            <i class="fab fa-github"></i>
+            <i class="fab fa-linkedin"></i>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © Developer Portfolio
+</footer>
+
+<script>
+/* ===== TYPEWRITER ===== */
+const t = document.getElementById("typewriter");
+const words = [
+    "Python • Web • Linux",
+    "Autodidact Developer",
+    "System & Network Oriented",
+    "Docker • Self-hosting"
+];
+let wi = 0, ci = 0, del = false;
+
+function type() {
+    t.textContent = words[wi].slice(0, ci);
+    ci += del ? -1 : 1;
+
+    if (!del && ci === words[wi].length + 15) del = true;
+    if (del && ci === 0) {
+        del = false;
+        wi = (wi + 1) % words.length;
+    }
+    setTimeout(type, del ? 50 : 90);
+}
+type();
+
+/* ===== SCROLL ANIM ===== */
+const sections = document.querySelectorAll("section");
+const bars = document.querySelectorAll(".fill");
+
+const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            bars.forEach(b => b.style.width = b.getAttribute("data"));
+        }
+    });
+}, { threshold: 0.2 });
+
+sections.forEach(s => obs.observe(s));
+
+/* ===== PARTICLES BACKGROUND ===== */
+const canvas = document.getElementById("canvas-bg");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
+resize();
+addEventListener("resize", resize);
+
+let particles = [];
+const COUNT = Math.min(200, (innerWidth * innerHeight) / 9000);
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = Math.random() * 0.8 - 0.4;
+        this.vy = Math.random() * 0.8 - 0.4;
+        this.size = Math.random() * 2 + 1;
+    }
+    move() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = "#00d2ff";
+        ctx.fill();
+    }
+}
+
+for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+
+function connect() {
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = dx*dx + dy*dy;
+            if (dist < 12000) {
+                ctx.strokeStyle = `rgba(138,43,226,${1 - dist/12000})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.stroke();
+            }
+        }
+    }
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => { p.move(); p.draw(); });
+    connect();
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
